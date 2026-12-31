@@ -1,0 +1,15 @@
+# Never commit populated environment files, rendered bundles, or SSH keys
+*.env
+!*.env.example
+dist/
+*.tar.gz
+*.age
+.ssh/
+id_ups_*
+known_hosts
+.DS_Store
+__pycache__/
+*.py[cod]
+# Local-only PII guard patterns (never commit: it would publish what it protects)
+.pii-patterns.local
+.ruff_cache/

@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+
+# Zero-dependency fallback pre-commit hook (used when Python `pre-commit` is not installed).
+# Activate with: ./scripts/install-hooks.sh
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+
+# Refuse staged secret/env/key files (handles filenames with spaces safely)
+BAD_FILE="$(
+  git diff --cached --name-only --diff-filter=ACM | while IFS= read -r f; do
+    case "$f" in
+      *.env|*.age|*id_ups_*|*known_hosts|*.pii-patterns.local)
+        case "$f" in
+          *.env.example) ;;
+          *)
+            printf '%s\n' "$f"
+            break
+            ;;
+        esac
+        ;;
+    esac
+  done
+)"
+if [ -n "$BAD_FILE" ]; then
+  echo "ERROR: Refusing to commit sensitive file: $BAD_FILE" >&2
+  exit 1
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --no-banner --redact
+fi
+
+"$ROOT_DIR/tests/test_all.sh"

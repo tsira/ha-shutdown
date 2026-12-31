@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "UPS Graceful Shutdown (UniFi)",
+        "description": "Connect a NUT UPS to least-privilege SSH graceful shutdown for Ubiquiti consoles. Enter targets as 'label=ip' or 'ip', comma-separated (e.g. unas=192.0.2.20, unvr=192.0.2.21).",
+        "data": {
+          "name": "UPS display name (e.g. Rack UPS, Storage UPS)",
+          "stage1_targets": "Stage 1 targets (comma-separated, e.g. unas=192.0.2.20, unvr=192.0.2.21)",
+          "stage2_targets": "Stage 2 targets (optional, e.g. udm=192.0.2.1)",
+          "shutdown_ha_host_default": "This UPS powers Home Assistant (halt HA host in Stage 2)",
+          "ups_status_entity": "NUT UPS status_data sensor",
+          "ups_battery_entity": "NUT UPS battery charge (%) sensor",
+          "ups_runtime_entity": "NUT UPS battery runtime (s) sensor (optional)",
+          "ups_shutdown_button_entity": "NUT UPS turn-off-load-and-return button (optional)",
+          "notify_service": "Mobile notify service (optional, e.g. notify.mobile_app_phone)"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a non-empty name for this UPS.",
+      "invalid_targets": "Enter comma-separated 'label=ip' or 'ip' hosts with valid IPv4/IPv6/hostnames and no duplicates.",
+      "invalid_notify_service": "Notify service must match 'notify.service_name' (for example, notify.mobile_app_phone).",
+      "invalid_ssh_user": "Invalid POSIX username.",
+      "invalid_path": "SSH directory must be a subdirectory under /config/ (e.g. /config/.ssh); ubnt-systool must be /sbin/ubnt-systool or /usr/sbin/ubnt-systool."
+    },
+    "abort": {
+      "already_configured": "This UPS status sensor is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "UPS Graceful Shutdown Options",
+        "data": {
+          "name": "UPS display name",
+          "stage1_targets": "Stage 1 targets (comma-separated 'label=ip' or 'ip')",
+          "stage2_targets": "Stage 2 targets (optional)",
+          "notify_service": "Mobile notify service (optional)",
+          "stage1_delay_seconds": "Stage 1 delay: storage targets shutdown (seconds)",
+          "stage2_delay_minutes": "Stage 2 delay: core targets + UPS cutoff (minutes)",
+          "min_battery_stage1_pct": "Stage 1 immediate battery floor (%)",
+          "min_battery_stage2_pct": "Stage 2 immediate battery floor (%)",
+          "ssh_user": "UniFi OS SSH user",
+          "ssh_dir": "Persistent SSH key directory on HA",
+          "ubnt_systool_path": "Path to ubnt-systool on UniFi consoles"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a non-empty name for this UPS.",
+      "invalid_targets": "Enter valid comma-separated 'label=ip' or 'ip' hosts with no duplicates.",
+      "invalid_notify_service": "Notify service must match 'notify.service_name'.",
+      "invalid_ssh_user": "Invalid POSIX username.",
+      "invalid_path": "SSH directory must be a subdirectory under /config/; ubnt-systool must be /sbin/ubnt-systool or /usr/sbin/ubnt-systool."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "shutdown_state": {
+        "name": "Shutdown state",
+        "state": {
+          "idle": "Idle",
+          "on_battery_grace": "On battery (grace)",
+          "shutting_down_storage": "Shutting down Stage 1",
+          "storage_down": "Stage 1 down",
+          "critical_shutdown": "Stage 2 shutdown",
+          "manual_recovery_needed": "Manual recovery needed"
+        }
+      }
+    },
+    "binary_sensor": {
+      "readiness_problem": {
+        "name": "Readiness problem"
+      },
+      "ssh_probe_ok": {
+        "name": "SSH readiness probe"
+      }
+    },
+    "switch": {
+      "dry_run": {
+        "name": "Dry-run mode"
+      },
+      "shutdown_ha_host_stage2": {
+        "name": "Stage 2 HA host shutdown"
+      },
+      "shutdown_stage2_targets": {
+        "name": "Stage 2 console shutdown"
+      }
+    },
+    "button": {
+      "run_readiness_probe": {
+        "name": "Run SSH readiness probe"
+      },
+      "generate_ssh_keys": {
+        "name": "Generate SSH keys"
+      },
+      "trigger_stage1": {
+        "name": "Trigger Stage 1 shutdown"
+      }
+    }
+  }
+}

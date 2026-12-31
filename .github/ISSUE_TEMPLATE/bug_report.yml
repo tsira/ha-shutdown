@@ -1,0 +1,34 @@
+name: Bug report
+description: Report an issue with UPS Graceful Shutdown (UniFi)
+labels: ["bugfix"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please redact private LAN IPs, serial numbers, and SSH keys before submitting.
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant Core / HAOS version
+      placeholder: "e.g. Core 2026.12.4 / HAOS 18.3 on HA Yellow"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: UPS model & UniFi targets
+      placeholder: "e.g. APC BR1500G via NUT + UNAS Pro / UNVR"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected vs. actual behavior, including current Shutdown state and Readiness problem issues.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (redacted)
+      render: text

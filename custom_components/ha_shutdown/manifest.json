@@ -1,0 +1,13 @@
+{
+  "domain": "ha_shutdown",
+  "name": "UPS Graceful Shutdown (UniFi)",
+  "after_dependencies": ["nut"],
+  "codeowners": ["@tsira"],
+  "config_flow": true,
+  "documentation": "https://github.com/tsira/ha-shutdown",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/tsira/ha-shutdown/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

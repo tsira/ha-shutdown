@@ -1,0 +1,34 @@
+run_probe:
+  name: Run SSH readiness probe
+  description: Verify least-privilege SSH connectivity to configured Stage 1 and Stage 2 consoles.
+  fields:
+    config_entry_id:
+      name: Config entry ID
+      description: Optional config entry ID to target one UPS instance (runs on all if omitted).
+      required: false
+      selector:
+        text:
+
+generate_ssh_keys:
+  name: Generate SSH keys and pin host keys
+  description: >-
+    Generate dedicated Ed25519 shutdown and probe keys in the configured SSH directory,
+    scan target host keys into known_hosts, and post the restricted authorized_keys lines
+    as a Home Assistant persistent notification. Hosts whose key changed since they were
+    pinned are reported and left untouched unless force_repin is set.
+  fields:
+    config_entry_id:
+      name: Config entry ID
+      description: Optional config entry ID to target one UPS instance (runs on all if omitted).
+      required: false
+      selector:
+        text:
+    force_repin:
+      name: Force re-pin changed host keys
+      description: >-
+        Replace an already pinned host key with the newly scanned one. Only set this after
+        verifying the new fingerprint on the console itself (for example after a reinstall).
+      required: false
+      default: false
+      selector:
+        boolean:
